@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine? 💖</title>
+  <style>
+    body {
+      background: linear-gradient(to right, #ff9ec4, #ffc1e3);
+      text-align: center;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: white;
+      margin-bottom: 50px;
+    }
+
+    .buttons {
+      position: relative;
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+    }
+
+    button {
+      font-size: 1.2rem;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #yes {
+      background-color: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background-color: white;
+      color: #ff4d88;
+      position: absolute;
+    }
+
+    .message {
+      font-size: 1.8rem;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yes">Yes 💘</button>
+    <button id="no">No 😔</button>
+  </div>
+
+  <div class="message" id="message"></div>
+
+  <script>
+    const noButton = document.getElementById("no");
+    const yesButton = document.getElementById("yes");
+    const message = document.getElementById("message");
+
+    // Move "No" button randomly when clicked (works on phones too)
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noButton.style.left = x + "px";
+      noButton.style.top = y + "px";
+    }
+
+    noButton.addEventListener("click", function(e) {
+      e.preventDefault();
+      moveButton();
+    });
+
+    yesButton.addEventListener("click", function() {
+      message.innerHTML = "YAYYY 💕 I knew you would say yes!!";
+      document.body.style.background = "#ff4d88";
+    });
+  </script>
+
+</body>
+</html>document.body.style.background
